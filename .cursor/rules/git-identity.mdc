@@ -1,0 +1,14 @@
+---
+description: Git identity and attribution rules for this repository
+alwaysApply: true
+---
+
+# Git Identity
+
+- All commits must use **evo-ai** only:
+  - name: `evo-ai`
+  - email: `81919298+evo-ai@users.noreply.github.com`
+- Never add `Co-authored-by`, `Signed-off-by`, or any other commit trailer that credits another GitHub user unless the user explicitly asks.
+- Never attribute work to `@cursoragent`, `@mianomairMG`, or any account other than `@evo-ai` in commits, docs, README, metadata, or generated files.
+- Do not commit local agent session artifacts (`.specstory/`, chat logs, or similar).
+- Before pushing, verify commit author/committer and message contain no unwanted attribution.
