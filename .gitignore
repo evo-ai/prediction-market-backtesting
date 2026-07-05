@@ -3,6 +3,8 @@
 
 # Environment
 .env
+.env.*
+!.env.example
 .uv-cache/
 
 # Python
@@ -16,13 +18,24 @@ wheels/
 *.pyd
 
 # Virtual environment
-.venv
+.venv/
 
 # MkDocs build output
 site/
 
 # Data (contents come from submodule; symlink is tracked)
 data/
+data/raw/
+data/processed/
+*.parquet
+*.db
+*.sqlite
+
+# Notebooks
+notebooks/.ipynb_checkpoints/
+
+# Logs
+logs/
 
 # Output
 output/

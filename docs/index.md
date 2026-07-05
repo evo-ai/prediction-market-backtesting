@@ -13,9 +13,8 @@ This repository is documented around two active operating assumptions:
 PMXT uses local raw files plus remote archives instead of a separate service
 surface. Telonex uses materialized `OrderBookDeltas` replay cache, `api:` as
 the public-runner first source, and a local Hive-partitioned full-book mirror as
-a fallback. The primary
-operating docs are grouped under Core Framework; optimizer research and ledger
-replay are grouped under Advanced / Experiments.
+a fallback. The primary operating docs are grouped under Core Framework;
+optimizer research and ledger replay are grouped under Advanced / Experiments.
 
 ##### Start Here
 
@@ -42,6 +41,9 @@ replay are grouped under Advanced / Experiments.
 - [Project Status](project-status.md)
 - [License Notes](license.md)
 
-### Acknowledgements
+### Attribution
 
-I'd like to thank everybody who I talked to along the way, as well as everybody who has starred, forked, filed issues, and asked questions about this project. Being only 19, I started with very little knowledge about the inner workings of markets on a microstructure level, and now have a lot more experience in strategy research and optimization. This repository started when I wanted to test my friend's hypotheses, and serves as my attempt at an all-in-one backtesting solution for prediction markets, with easy access to data and abstractions around a well-known backtesting framework. 
+Detailed operational docs in this tree describe the current research-lab
+codebase. Some implementation files were adapted from open-source
+prediction-market and NautilusTrader examples; see `NOTICE` and
+[`license.md`](license.md) for license scope and upstream lineage.

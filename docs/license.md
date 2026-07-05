@@ -9,15 +9,12 @@ licensed under the
 
 | Scope | License | File |
 |---|---|---|
-| `prediction_market_extensions/` NautilusTrader extension package | LGPL-3.0-or-later | [`NOTICE`](https://github.com/evan-kolberg/prediction-market-backtesting/blob/v2/NOTICE), [`COPYING.LESSER`](https://github.com/evan-kolberg/prediction-market-backtesting/blob/v2/COPYING.LESSER), [`COPYING`](https://github.com/evan-kolberg/prediction-market-backtesting/blob/v2/COPYING) |
-| Root files with a "Derived from NautilusTrader" or "Modified by Evan Kolberg" notice | LGPL-3.0-or-later | [`COPYING.LESSER`](https://github.com/evan-kolberg/prediction-market-backtesting/blob/v2/COPYING.LESSER), [`COPYING`](https://github.com/evan-kolberg/prediction-market-backtesting/blob/v2/COPYING) |
-| Everything else such as `main.py`, `Makefile`, docs, and repo metadata | MIT | [`LICENSE-MIT`](https://github.com/evan-kolberg/prediction-market-backtesting/blob/v2/LICENSE-MIT) |
+| `prediction_market_extensions/` NautilusTrader extension package | LGPL-3.0-or-later | `NOTICE`, `COPYING.LESSER`, `COPYING` |
+| Root files with a "Derived from NautilusTrader" or other LGPL provenance notice | LGPL-3.0-or-later | `COPYING.LESSER`, `COPYING` |
+| Everything else such as `main.py`, `Makefile`, docs, and repo metadata | MIT | `LICENSE-MIT` |
 
-The full LGPL and GPL texts are in
-[`COPYING.LESSER`](https://github.com/evan-kolberg/prediction-market-backtesting/blob/v2/COPYING.LESSER)
-and [`COPYING`](https://github.com/evan-kolberg/prediction-market-backtesting/blob/v2/COPYING).
-The [`NOTICE`](https://github.com/evan-kolberg/prediction-market-backtesting/blob/v2/NOTICE) file lists every
-LGPL-covered file in the active tree, along with
+The full LGPL and GPL texts are in `COPYING.LESSER` and `COPYING`.
+The `NOTICE` file lists every LGPL-covered file in the active tree, along with
 modification dates and upstream lineage.
 
 Notebook runner files under `backtests/` follow the same rule as `.py` runners:
@@ -29,22 +26,18 @@ unless it also carries Nautilus-derived provenance.
 
 Local extensions live under `prediction_market_extensions/` in their own
 namespace, importing from and subclassing upstream base classes. Those files
-carry LGPL provenance headers where applicable and are listed in
-[`NOTICE`](https://github.com/evan-kolberg/prediction-market-backtesting/blob/v2/NOTICE).
+carry LGPL provenance headers where applicable and are listed in `NOTICE`.
 The earlier vendored NautilusTrader tree and `_nautilus_overrides/` overlay were
 removed from the worktree on this branch; provenance lives in git history.
 
 ## Practical Meaning
 
 - using this repo as-is: no extra action needed
-- forking or redistributing: keep the LGPL license files, the
-  [`NOTICE`](https://github.com/evan-kolberg/prediction-market-backtesting/blob/v2/NOTICE), and the per-file modification headers intact
+- forking or redistributing: keep the LGPL license files, `NOTICE`, and the
+  per-file modification headers intact
 - if you modify `prediction_market_extensions/`, preserve those file-level
   notices the same way you would for any other LGPL-covered extension
 - linking against LGPL-covered modules in a proprietary project: the LGPL still
   requires users to be able to relink against modified versions of that code
 
-Use [`LICENSE`](https://github.com/evan-kolberg/prediction-market-backtesting/blob/v2/LICENSE)
-for the top-level guide and
-[`NOTICE`](https://github.com/evan-kolberg/prediction-market-backtesting/blob/v2/NOTICE)
-for the file-by-file breakdown.
+Use `LICENSE` for the top-level guide and `NOTICE` for the file-by-file breakdown.

@@ -10,7 +10,7 @@ DOCS_ROOT = REPO_ROOT / "docs"
 MKDOCS_PATH = REPO_ROOT / "mkdocs.yml"
 DOCS_URL_PREFIX = "/prediction-market-backtesting/"
 README_PATH = REPO_ROOT / "README.md"
-README_DOCS_URL_PREFIX = "https://evan-kolberg.github.io/prediction-market-backtesting/"
+README_DOCS_PATH = "docs/"
 HEADING_RE = re.compile(r"^(?P<level>#{1,6})\s+(?P<title>.+?)\s*$", re.MULTILINE)
 
 
@@ -103,26 +103,14 @@ def test_mkdocs_nav_records_all_docs_pages() -> None:
         assert expected_target in nav_targets, f"missing docs page in mkdocs nav: {expected_target}"
 
 
-def test_root_readme_records_all_docs_and_subheaders() -> None:
+def test_root_readme_points_to_local_docs() -> None:
     readme_text = README_PATH.read_text()
 
-    docs_index_url = README_DOCS_URL_PREFIX
-    assert docs_index_url in readme_text, "missing docs index link in root README"
-
-    for doc_path in sorted(DOCS_ROOT.glob("*.md")):
-        if doc_path.stem != "index":
-            page_url = f"{README_DOCS_URL_PREFIX}{doc_path.stem}/"
-            assert page_url in readme_text, f"missing docs page link in root README: {page_url}"
-
-        for match in HEADING_RE.finditer(doc_path.read_text()):
-            level = len(match.group("level"))
-            if level not in {2, 3}:
-                continue
-
-            anchor = _slugify(match.group("title"))
-            stem_segment = "" if doc_path.stem == "index" else f"{doc_path.stem}/"
-            target = f"{README_DOCS_URL_PREFIX}{stem_segment}#{anchor}"
-            assert target in readme_text, f"missing docs heading link in root README: {target}"
+    assert "Prediction Market Research Lab" in readme_text
+    assert README_DOCS_PATH in readme_text
+    assert "docs/setup.md" in readme_text
+    assert "evan-kolberg" not in readme_text.casefold()
+    assert "star-history" not in readme_text.casefold()
 
 
 def test_plotting_docs_distinguish_portfolio_and_comparison_summary_panels() -> None:

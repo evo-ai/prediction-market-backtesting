@@ -1,13 +1,13 @@
-site_name: prediction-market-backtesting
-site_url: https://evan-kolberg.github.io/prediction-market-backtesting/
-repo_url: https://github.com/evan-kolberg/prediction-market-backtesting
-repo_name: evan-kolberg/prediction-market-backtesting
+site_name: Prediction Market Research Lab
+site_url: https://github.com/evo-ai/prediction-market-backtesting
+repo_url: https://github.com/evo-ai/prediction-market-backtesting
+repo_name: evo-ai/prediction-market-backtesting
 
 theme:
   name: shadcn
   custom_dir: docs_overrides
   show_title: true
-  show_stargazers: true
+  show_stargazers: false
   topbar_sections: false
   pygments_style:
     light: shadcn-light

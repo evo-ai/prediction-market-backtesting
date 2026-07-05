@@ -10,7 +10,7 @@
 ## Install
 
 ```bash
-git clone https://github.com/evan-kolberg/prediction-market-backtesting.git
+git clone https://github.com/evo-ai/prediction-market-backtesting.git
 cd prediction-market-backtesting
 
 make install
